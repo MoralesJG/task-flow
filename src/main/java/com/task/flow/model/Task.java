@@ -12,7 +12,7 @@
     @AllArgsConstructor
     @NoArgsConstructor
     public class Task {
-        private long id;
+        private Long id;
         @NotBlank(message = "El título no puede ser vacío")
         private String title;
         @NotBlank(message = "La descripción no puede ser vacía")

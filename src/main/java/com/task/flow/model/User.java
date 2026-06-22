@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class User {
-    private long id;
+    private Long id;
     @NotBlank(message = "El nombre no puede ir vacío")
     private String name;
     @NotBlank(message = "El apellido no puede ir vacío")
