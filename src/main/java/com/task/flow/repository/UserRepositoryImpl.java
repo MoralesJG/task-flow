@@ -34,7 +34,8 @@ public class UserRepositoryImpl implements IUserRepository{
             String sql = "INSERT INTO users (first_name, last_name, email) VALUES (?, ?, ?)";
             KeyHolder keyHolder = new GeneratedKeyHolder();//recupera el ID generado en la DB
             jdbcTemplate.update(Connection ->{
-                PreparedStatement ps = Connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
+                PreparedStatement ps = Connection.prepareStatement(sql, new String []{"users_id"});//se especifica la
+                //columna que trarerá de vuelta en este caso users_id ya que así validamos
                 ps.setString(1, user.getName());
                 ps.setString(2, user.getLastName());
                 ps.setString(3, user.getEmail());

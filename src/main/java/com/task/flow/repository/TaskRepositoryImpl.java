@@ -69,18 +69,18 @@ public class TaskRepositoryImpl implements ITaskRepository{
         };
 
         if(task.getId()==null){
-            String sql = "INSERT INTO tasks (title, description, status, priority, created_at, completed_at, due_date, users_id) " +
+            String sql = "INSERT INTO tasks (title, description, status, priority, completed_at, due_date, users_id) " +
                     "VALUES (?, ?, ?, ?, ?, ?, ?)";
             KeyHolder keyHolder = new GeneratedKeyHolder();//recupera el id generado por la DB
             jdbcTemplate.update(Connection ->{
-                PreparedStatement ps = Connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
+                PreparedStatement ps = Connection.prepareStatement(sql, new String[]{"tasks_id"});
                 ps.setString(1, task.getTitle());
                 ps.setString(2, task.getDescription());
                 ps.setString(3, task.getStatus().getValue());
                 ps.setString(4, priority);
-                ps.setObject(6, task.getCompletedAt() != null ? task.getCompletedAt() : null);
-                ps.setObject(7, task.getDueAt() != null ? task.getDueAt() : null);
-                ps.setObject(8, task.getUser().getId());
+                ps.setObject(5, task.getCompletedAt() != null ? task.getCompletedAt() : null);
+                ps.setObject(6, task.getDueAt() != null ? task.getDueAt() : null);
+                ps.setObject(7, task.getUser().getId());
                 return ps;
             },keyHolder);
             if(keyHolder.getKey() != null) task.setId(keyHolder.getKey().longValue());
