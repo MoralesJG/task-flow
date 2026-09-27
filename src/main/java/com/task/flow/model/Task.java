@@ -1,5 +1,6 @@
     package com.task.flow.model;
     
+    import jakarta.validation.Valid;
     import jakarta.validation.constraints.NotBlank;
     import jakarta.validation.constraints.NotNull;
     import lombok.AllArgsConstructor;
@@ -24,6 +25,7 @@
         private LocalDate completedAt;
         @NotNull(message = "Hay que agregar una fecha de finalización correcta")
         private LocalDate dueAt;
+        @Valid
         private User user;
     }
     
